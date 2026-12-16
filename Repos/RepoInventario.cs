@@ -28,7 +28,7 @@ namespace InventarioArtMenores.Repos
                 try
                 {
                     //top 30
-                    string sentencia = "select NumLinea from UX_OpeTFInvDiaria" + tablaTest + " where CodRest =@CodRest and NumTF = @NumTF and CodMateria=@CodMateria";//TipoUso=@TipoUso and
+                    string sentencia = "select NumLinea from UX_OpeTFInv" + tablaTest + " where CodRest =@CodRest and NumTF = @NumTF and CodMateria=@CodMateria";//TipoUso=@TipoUso and
                     SqlCommand cmd = new SqlCommand(sentencia, cnn);
                     //cmd.Parameters.AddWithValue("@TipoUso", tipo);
                     cmd.Parameters.AddWithValue("@CodRest", codrest);
@@ -81,7 +81,7 @@ namespace InventarioArtMenores.Repos
             {
                 try
                 {
-                    sentencia = "insert into UX_OpeTFInvDiaria" + tablaTest + " (NumTF,CodRest,FechaRegis,FechaAudi,Gerente,Responsable,CodMateria,DesMateria,UnidMedInv, ";
+                    sentencia = "insert into UX_OpeTFInv" + tablaTest + " (NumTF,CodRest,FechaRegis,FechaAudi,Gerente,Responsable,CodMateria,DesMateria,UnidMedInv, ";
                     sentencia += "Teorico,Fisico,Diferencia,NumLinea,CostoUni,TipoUso,MontoVenta,FechaRegisReal,Turno,Version,UserName) ";
                     sentencia += "values(@NumTF,@CodRest,getDate(),getDate(),@Gerente,@Responsable,@CodMateria,@DesMateria,@UnidMedInv, ";
                     sentencia += "@Teorico,@Fisico,@Diferencia,@NumLinea,@CostoUni,'Menores',@MontoVenta,getDate(),@Turno,'WEB',@UserName)";
@@ -105,7 +105,7 @@ namespace InventarioArtMenores.Repos
                     cnn.Open();
                     res = cmd.ExecuteNonQuery();
 
-                  /* string sentencia2 = "insert into UX_OpeTFInvDiaria" + tablaTest + " (NumTF,CodRest,FechaRegis,FechaAudi,Gerente,Responsable,CodMateria,DesMateria,UnidMedInv, ";
+                  /* string sentencia2 = "insert into UX_OpeTFInv" + tablaTest + " (NumTF,CodRest,FechaRegis,FechaAudi,Gerente,Responsable,CodMateria,DesMateria,UnidMedInv, ";
                     sentencia2 += "Teorico,Fisico,Diferencia,NumLinea,CostoUni,TipoUso,MontoVenta,FechaRegisReal,Turno) ";
                     sentencia2 += "values("+ arti.NumTF + ",'" +arti.ObjArticulo.CodRest + "',getDate(),getDate(),'"+ arti.Gerente + "','"+arti.Responsable+"','"+arti.ObjArticulo.CodMateria+"','"+arti.ObjArticulo.NomMateria+"',"+arti.ObjArticulo.Factor+", ";
                     sentencia2 += arti.ObjArticulo.Teorico+","+arti.ObjArticulo.Fisico+","+ arti.ObjArticulo.Diferencia+","+arti.NumLinea+","+ arti.CostoUni+",'Menores',"+arti.MontoVenta+",getDate(),'"+arti.Turno+"')";
@@ -154,7 +154,7 @@ namespace InventarioArtMenores.Repos
                     foreach (var item in articulos)
                     {
                         // Asignar la transacción al comando
-                        sentencia = "insert into UX_OpeTFInvDiaria" + tablaTest + " (NumTF,CodRest,FechaRegis,FechaAudi,Gerente,Responsable,CodMateria,DesMateria,UnidMedInv, ";
+                        sentencia = "insert into UX_OpeTFInv" + tablaTest + " (NumTF,CodRest,FechaRegis,FechaAudi,Gerente,Responsable,CodMateria,DesMateria,UnidMedInv, ";
                         sentencia += "Teorico,Fisico,Diferencia,NumLinea,CostoUni,TipoUso,MontoVenta,FechaRegisReal,Turno,Username,Version) ";
                         sentencia += "values(@NumTF,@CodRest,getDate(),@FechaAudi,@Gerente,@Responsable,@CodMateria,@DesMateria,@UnidMedInv, ";
                         sentencia += "@Teorico,@Fisico,@Diferencia,@NumLinea,@CostoUni,'Menores',@MontoVenta,getDate(),@Turno,@Username,'WEB')";
@@ -225,7 +225,7 @@ namespace InventarioArtMenores.Repos
             {
                 try
                 {
-                    sentencia = "update UX_OpeTFInvDiaria" + tablaTest + " set ";
+                    sentencia = "update UX_OpeTFInv" + tablaTest + " set ";
                     sentencia += "Teorico = @Teorico, Fisico = @Fisico, Diferencia=@Diferencia,UserName=@UserName,CostoUni=@CostoUni, MontoVenta=@MontoVenta  ";
                     sentencia += "where NumTF=@NumTF and CodRest=@CodRest and CodMateria=@CodMateria and TipoUso= 'Menores' ";
                     SqlCommand cmd = new SqlCommand(sentencia, cnn);
@@ -276,7 +276,7 @@ namespace InventarioArtMenores.Repos
             {
                 try
                 {
-                    sentencia = "update UX_OpeTFInvDiaria" + tablaTest + " set ";
+                    sentencia = "update UX_OpeTFInv" + tablaTest + " set ";
                     sentencia += "Responsable=@Responsable  ";
                     sentencia += "where NumTF=@NumTF and CodRest=@CodRest and TipoUso= 'Menores' ";
                     SqlCommand cmd = new SqlCommand(sentencia, cnn);
@@ -323,7 +323,7 @@ namespace InventarioArtMenores.Repos
                 try
                 {
                     //top 30 'Menores'
-                    string sentencia = "select COALESCE(max(numtf), 0)+1 num from UX_OpeTFInvDiaria" + tablaTest + " where CodRest =@CodRest"; // and TipoUso=@TipoUso
+                    string sentencia = "select COALESCE(max(numtf), 0)+1 num from UX_OpeTFInv" + tablaTest + " where CodRest =@CodRest"; // and TipoUso=@TipoUso
                     SqlCommand cmd = new SqlCommand(sentencia, cnn);
                     cmd.Parameters.AddWithValue("@CodRest", codrest);
                     //cmd.Parameters.AddWithValue("@TipoUso", tipo);
@@ -368,7 +368,7 @@ namespace InventarioArtMenores.Repos
                 try
                 {
                     //top 30  max(NumLinea)+1 NumLinea
-                    string sentencia = "select COALESCE(count(codmateria)+1, 1) NumLinea from UX_OpeTFInvDiaria" + tablaTest + " where  CodRest =@CodRest and NumTF = @NumTF"; //TipoUso=@TipoUso and
+                    string sentencia = "select COALESCE(count(codmateria)+1, 1) NumLinea from UX_OpeTFInv" + tablaTest + " where  CodRest =@CodRest and NumTF = @NumTF"; //TipoUso=@TipoUso and
                     SqlCommand cmd = new SqlCommand(sentencia, cnn);
                     //cmd.Parameters.AddWithValue("@TipoUso", tipo);
                     cmd.Parameters.AddWithValue("@CodRest", codrest);
@@ -416,7 +416,7 @@ namespace InventarioArtMenores.Repos
                 try
                 {
                     //top 30
-                    string sentencia = "select codRest,CodMateria,DesMateria as NomMateria,Fisico,Teorico,Diferencia, MontoVenta, CostoUni from UX_OpeTFInvDiaria" + tablaTest + " where TipoUso=@TipoUso and CodRest =@CodRest and NumTF = @NumTF and Diferencia <> 0 order by DesMateria asc ";
+                    string sentencia = "select codRest,CodMateria,DesMateria as NomMateria,Fisico,Teorico,Diferencia, MontoVenta, CostoUni from UX_OpeTFInv" + tablaTest + " where TipoUso=@TipoUso and CodRest =@CodRest and NumTF = @NumTF and Diferencia <> 0 order by DesMateria asc ";
                     SqlCommand cmd = new SqlCommand(sentencia, cnn);
                     cmd.Parameters.AddWithValue("@TipoUso", tipo);
                     cmd.Parameters.AddWithValue("@CodRest", codrest);
@@ -491,7 +491,7 @@ namespace InventarioArtMenores.Repos
                 try
                 {
                     //top 30
-                    string sentencia = "select * from UX_OpeTFInvDiaria" + tablaTest + " where TipoUso=@TipoUso and CodRest =@CodRest and NumTF = @NumTF order by DesMateria asc ";
+                    string sentencia = "select * from UX_OpeTFInv" + tablaTest + " where TipoUso=@TipoUso and CodRest =@CodRest and NumTF = @NumTF order by DesMateria asc ";
                     SqlCommand cmd = new SqlCommand(sentencia, cnn);
                     cmd.Parameters.AddWithValue("@TipoUso", tipo);
                     cmd.Parameters.AddWithValue("@CodRest", codrest);

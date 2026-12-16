@@ -25,8 +25,9 @@ namespace InventarioArtMenores.Controllers
         {
              Session["codResArti"] = null;//código de la tienda seleccionada           
              Session["desResArti"] = null;
-
-            Session["UserInvAM"] = "test";//quitar
+            //Session["UserNomInvAM"]
+            //Session["UserInvAM"] = "test";//quitar
+            //Session["UserNomInvAM"] = "tester";//quitar
             if (Session["UserInvAM"] == null)
             {
                 return RedirectToAction("Index", "Login");
@@ -36,7 +37,16 @@ namespace InventarioArtMenores.Controllers
                 //obtenemos la lista de los locales asociados
                List<string> ltsCodRest = repoUsuario.GetUserLocal(Session["UserInvAM"].ToString());
 
-                ViewBag.Tiendas = new SelectList(repoLocal.GetAllLocalesCBX(ltsCodRest), "filtrocbx", "filtrocbx"); 
+                //quitar
+                /*List<Local> lts = new List<Local>
+                {
+                    new Local {CodRest = "10", Descripcion = "Heredia", filtrocbx = "10-Heredia" },
+                    new Local {CodRest = "40", Descripcion = "Rohrmoser", filtrocbx = "40-Rohrmoser" }
+                };
+                ViewBag.Tiendas = new SelectList(lts, "filtrocbx", "filtrocbx");
+                */
+                //fin
+                ViewBag.Tiendas = new SelectList(repoLocal.GetAllLocalesCBX(ltsCodRest), "filtrocbx", "filtrocbx"); //volver a poner
                 return View();
             }
         }

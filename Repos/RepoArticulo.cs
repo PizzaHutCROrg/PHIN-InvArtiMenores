@@ -106,7 +106,7 @@ namespace InventarioArtMenores.Repos
                     sentencia += "from ";
                     sentencia += "UX_AbaListaArtMenTien"+ tablaTest + " a ";
                     sentencia += "LEFT JOIN ";
-                    sentencia += "UX_OpeTFInvDiaria"+ tablaTest + " b ";
+                    sentencia += "UX_OpeTFInv"+ tablaTest + " b ";
                     sentencia += "ON ";
                     sentencia += "a.CodMateria = b.CodMateria ";
                     sentencia += "and b.NumTF = @NumTF ";
