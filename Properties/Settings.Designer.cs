@@ -12,7 +12,7 @@ namespace InventarioArtMenores.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "18.5.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "18.13.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -26,8 +26,8 @@ namespace InventarioArtMenores.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=172.16.20.11;Initial Catalog=CSC_ABA;Persist Security Info=True;User " +
-            "ID=sa;Password=sa")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=172.30.1.3;Initial Catalog=CSC_ABA;Persist Security Info=True;User ID" +
+            "=usrInventarioMenores;Password=lPiPx3xDbNmpGlzf")]
         public string ConectionString {
             get {
                 return ((string)(this["ConectionString"]));
@@ -55,8 +55,8 @@ namespace InventarioArtMenores.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=172.16.20.16,5341;Initial Catalog=DB_ASIENTO_VENTAS;Persist Security " +
-            "Info=True;User ID =clickeat;Password=Cl1cke@T$")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=172.30.1.3;Initial Catalog=CSC_ADM;Persist Security Info=True;User ID" +
+            " =usrInventarioMenores;Password=lPiPx3xDbNmpGlzf")]
         public string ConectionStringLogin {
             get {
                 return ((string)(this["ConectionStringLogin"]));
@@ -65,8 +65,7 @@ namespace InventarioArtMenores.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=172.16.20.16,5341;Initial Catalog=DB_ASIENTO_VENTAS_TEST;Persist Secu" +
-            "rity Info=True;User ID =clickeat;Password=Cl1cke@T$")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=;Initial Catalog=;Persist Security Info=True;User ID =;Password=")]
         public string ConectionStringLoginTest {
             get {
                 return ((string)(this["ConectionStringLoginTest"]));
